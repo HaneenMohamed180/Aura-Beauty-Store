@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Beauty Store</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <div class="sticky-wrapper" style="position: sticky; top: 0; z-index: 1000;">
+    <header class="topbar">
+        <span>EGY العربية</span>
+        <span>Free Delivery over 4000 EGP</span>
+        <span>Premium Look</span>
+    </header>
+
+    <nav class="navbar">
+        <div class="logo">AURA</div>
+        <input id="search" placeholder="Search beauty, brands and more...">
+        <div class="nav-icons">
+            <a href="login.html">👤</a>
+            <a href="cart.html">🛍️ <span id="cart-count">0</span></a>
+        </div>
+    </nav>
+</div>
+    <section class="categories">
+    <div class="categories">
+        <span onclick="loadCategory('all')">All Brands</span>
+        <span onclick="loadCategory('gift')">Giftsets</span>
+        <span onclick="loadCategory('perfume')">Perfume</span>
+        <span onclick="loadCategory('makeup')">Makeup</span>
+        <span onclick="loadCategory('skincare')">Skincare</span>
+        <span onclick="loadCategory('hair')">Hair & Body</span>
+</div>
+    </section>
+
+    <main class="container">
+        <aside class="sidebar">
+            <h3>Filter</h3>
+                <div class="filter-group">
+                    <h4>Brand</h4>
+                    <span onclick="loadFilter('brand')">Dior</span>
+                    <span onclick="loadFilter('brand')">Chanel</span>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Gender</h4>
+                    <span onclick="loadFilter('men')">Men</span>
+                    <span onclick="loadFilter('women')">Women</span>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Skin Type</h4>
+                    <span onclick="loadFilter('oily')">Oily</span>
+                    <span onclick="loadFilter('dry')">Dry</span>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Finish</h4>
+                    <span onclick="loadFilter('matte')">Matte</span>
+                    <span onclick="loadFilter('glossy')">Glossy</span>
+                </div>
+        </aside>
+
+        <section class="products">
+            <h2 id="title">All Products</h2>
+            <div class="grid" id="products"></div>
+        </section>
+    </main>
+    <div id="cart-notification" class="cart-msg">Added to cart successfully!</div>
+
+    <footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-section about">
+            <h2 class="logo">AURA</h2>
+            <p>Your ultimate destination for premium beauty, perfumes, and skincare in Egypt. We bring luxury to your doorstep.</p>
+            <div class="socials">
+                <a href="#">FB</a>
+                <a href="#">IG</a>
+                <a href="#">TW</a>
+            </div>
+        </div>
+
+        <div class="footer-section links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">All Brands</a></li>
+                <li><a href="cart.html">My Cart</a></li>
+                <li><a href="login.html">Account</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section support">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">Shipping Policy</a></li>
+                <li><a href="#">Returns & Exchanges</a></li>
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section newsletter">
+            <h4>Stay in Touch</h4>
+            <p>Subscribe to get special offers and news.</p>
+            <div class="subscribe-form">
+                <input type="email" placeholder="Your Email">
+                <button>Join</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 AURA Beauty Store. All Rights Reserved.</p>
+        <div class="payment-methods">
+            <span>Visa</span> | <span>Mastercard</span> | <span>Cash on Delivery</span>
+        </div>
+    </div>
+</footer>
+
+
+    <script src="./js/script.js"></script>
+</body>
+</html>

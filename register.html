@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        /* تنسيقات لجعل الصفحة متجاوبة وفي منتصف الشاشة */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f9f9f9; /* نفس لون الخلفية في style.css */
+            margin: 0;
+        }
+
+        .register-container {
+            width: 90%;
+            max-width: 400px;
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            text-align: center;
+        }
+
+        .register-container h2 {
+            margin-bottom: 25px;
+            font-size: 26px;
+            color: #111;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        /* تأثير عند الضغط على الحقل باستخدام لونك المختار */
+        .form-group input:focus {
+            border-color: #463252; 
+            box-shadow: 0 0 0 3px rgba(70, 50, 82, 0.1);
+        }
+
+        .register-btn {
+            width: 100%;
+            background: #111; /* متوافق مع زر style.css */
+            color: #fff;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .register-btn:hover {
+            background: #463252; /* اللون البنفسجي عند التمرير */
+        }
+
+        .register-container p {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .register-container p a {
+            color: #463252;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* رسالة الخطأ بلون أحمر */
+        #error-msg {
+            background-color: #ff4d4d;
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="success-msg" class="cart-msg">Account created! Redirecting to login... 🎉</div>
+    <div id="error-msg" class="cart-msg">Please fill all fields correctly!</div>
+
+    <div class="register-container">
+        <h2>Register</h2>
+        
+        <div class="form-group">
+            <input id="reg-name" type="text" placeholder="Full Name">
+        </div>
+
+        <div class="form-group">
+            <input id="reg-email" type="email" placeholder="Email Address">
+        </div>
+
+        <div class="form-group">
+            <input id="reg-password" type="password" placeholder="Password">
+        </div>
+
+        <button class="register-btn" onclick="register()">Create Account</button>
+        
+        <p>Already have an account? <a href="login.html">Login here</a></p>
+    </div>
+
+    <script>
+        function register() {
+            const name = document.getElementById("reg-name").value;
+            const email = document.getElementById("reg-email").value;
+            const pass = document.getElementById("reg-password").value;
+            const successMsg = document.getElementById("success-msg");
+            const errorMsg = document.getElementById("error-msg");
+
+            // إخفاء الرسائل السابقة
+            successMsg.style.display = "none";
+            errorMsg.style.display = "none";
+
+            if(name.trim() && email.trim() && pass.trim()) {
+                // تخزين البيانات
+                const userData = { name: name, email: email, pass: pass };
+                localStorage.setItem("registeredUser", JSON.stringify(userData));
+                
+                // إظهار رسالة النجاح
+                successMsg.style.display = "block";
+                
+                // الانتقال لصفحة اللوجن بعد ثانيتين
+                setTimeout(function() {
+                    window.location.href = "login.html";
+                }, 2000);
+            } else {
+                // إظهار رسالة الخطأ
+                errorMsg.style.display = "block";
+                setTimeout(function() {
+                    errorMsg.style.display = "none";
+                }, 3000);
+            }
+        }
+    </script>
+
+</body>
+</html>

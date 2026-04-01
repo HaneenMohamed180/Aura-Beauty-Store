@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f9f9f9;
+            margin: 0;
+        }
+
+        .login-container {
+            width: 90%;
+            max-width: 400px;
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            text-align: center;
+        }
+
+        .login-container h2 {
+            margin-bottom: 25px;
+            font-size: 26px;
+            color: #111;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #463252;
+            box-shadow: 0 0 0 3px rgba(70, 50, 82, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            background: #111;
+            color: #fff;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #463252;
+        }
+
+        .login-container p {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .login-container p a {
+            color: #463252;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-container p a:hover {
+            text-decoration: underline;
+        }
+
+        /* تنسيق مخصص لرسالة الخطأ */
+        #error-msg {
+            background-color: #ff4d4d;
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="success-msg" class="cart-msg">Logged in successfully! 🎉</div>
+    <div id="error-msg" class="cart-msg">Invalid email or password!</div>
+
+    <div class="login-container">
+        <h2>Login</h2>
+
+        <div class="form-group">
+            <input id="email" type="email" placeholder="Email Address">
+        </div>
+
+        <div class="form-group">
+            <input id="password" type="password" placeholder="Password">
+        </div>
+
+        <button class="login-btn" onclick="login()">Login</button>
+        
+        <p>New user? <a href="register.html">Create an account</a></p>
+    </div>
+
+    <script>
+        function login(){
+            const email = document.getElementById("email").value;
+            const pass = document.getElementById("password").value;
+            const successMsg = document.getElementById("success-msg");
+            const errorMsg = document.getElementById("error-msg");
+            
+            // جلب البيانات المخزنة
+            const storedUser = JSON.parse(localStorage.getItem("registeredUser"));
+            
+            // إخفاء الرسائل السابقة
+            successMsg.style.display = "none";
+            errorMsg.style.display = "none";
+            
+            if(storedUser && email === storedUser.email && pass === storedUser.pass){
+                localStorage.setItem("user", email);
+                
+                // إظهار رسالة النجاح
+                successMsg.style.display = "block";
+                
+                // الانتقال للصفحة الرئيسية بعد ثانيتين
+                setTimeout(function() {
+                    window.location.href = "index.html";
+                }, 2000);
+            } else {
+                // إظهار رسالة الخطأ
+                errorMsg.style.display = "block";
+                
+                // إخفاء رسالة الخطأ تلقائياً بعد 3 ثوانٍ
+                setTimeout(function() {
+                    errorMsg.style.display = "none";
+                }, 3000);
+            }
+        }
+    </script>
+
+</body>
+</html>
